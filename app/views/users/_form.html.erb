@@ -1,0 +1,77 @@
+<%= form_with(model: user) do |form| %>
+  <% if user.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(user.errors.count, "error") %> prohibited this user from being saved:</h4>
+      <ul>
+        <% user.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- First name -->
+  <div class="form-group mb-3">
+    <%= form.text_field :first_name,
+          placeholder: 'First Name',
+          class: 'form-control',
+          readonly: (logged_in? && is_administrator?) %>
+  </div>
+
+  <!-- Last name -->
+  <div class="form-group mb-3">
+    <%= form.text_field :last_name,
+          placeholder: 'Last Name',
+          class: 'form-control',
+          readonly: (logged_in? && is_administrator?) %>
+  </div>
+
+  <!-- Email -->
+  <div class="form-group mb-3">
+    <%= form.email_field :email,
+          placeholder: 'Email Address',
+          class: 'form-control',
+          readonly: (logged_in? && is_administrator?) %>
+  </div>
+
+  <!-- Password (standard users can edit; admins cannot) -->
+  <div class="form-group mb-3">
+    <%= form.password_field :password,
+          placeholder: user.password_digest.present? ? 'Password set (leave blank to keep)' : 'Choose a password',
+          class: 'form-control',
+          readonly: (logged_in? && is_administrator?) %>
+  </div>
+
+  <!-- Admin Role (only editable by admins) -->
+  <div class="form-group mb-3">
+    <% if logged_in? && is_administrator? %>
+      <%= form.label :is_admin, "User Role" %>
+      <%= form.select :is_admin,
+            [['Standard User', false], ['Administrator', true]],
+            {}, class: 'form-control' %>
+    <% else %>
+      <%= form.hidden_field :is_admin, value: false %>
+    <% end %>
+  </div>
+
+  <!-- Account status (only editable by admins) -->
+  <div class="form-group mb-3">
+    <% if logged_in? && is_administrator? %>
+      <%= form.label :status, "Account Status" %>
+      <%= form.select :status, ['Active', 'Suspended', 'Banned'], {}, class: 'form-control' %>
+    <% elsif logged_in? && !is_administrator? %>
+      <%= form.hidden_field :status %>
+    <% else %>
+      <%= form.hidden_field :status, value: "Active" %>
+    <% end %>
+  </div>
+
+  <!-- Submit -->
+  <div class="mt-3">
+    <% if logged_in? %>
+      <%= form.submit 'Update Details', class: 'btn btn-primary' %>
+    <% else %>
+      <%= form.submit 'Sign Up', class: 'btn btn-primary' %>
+    <% end %>
+  </div>
+<% end %>

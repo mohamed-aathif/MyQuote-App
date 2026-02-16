@@ -1,0 +1,14 @@
+<h1>welcome to MyQuote</h1>
+<p>Publish your quotes here</p>
+
+<% @quotes.each do |quote| %>
+  <div class="card bg-body-tertiary" style="margin-bottom:10px">
+    <div class="card-body">
+      <h4 class="card-title"><%= quote.text %></h4>
+      <p class="card-text">
+        <%= quote.publication_year %><br />
+        [<a href="/quotes/<%= quote.id %>">Read full Quote</a>]
+      </p>
+    </div>
+  </div>
+<% end %>

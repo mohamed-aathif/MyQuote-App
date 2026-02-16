@@ -1,0 +1,73 @@
+<nav class="navbar bg-dark border-bottom border-body navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+  <div class="container-fluid">
+    <!-- Navbar toggle button for mobile view -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Main navigation content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        
+        <!-- Public links always shown -->
+        <li class="nav-item">
+          <%= link_to "Home", root_path, class: "nav-link" %>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/search">Search</a>
+        </li>
+
+        <li class="nav-item">
+          <%= link_to "About", about_path, class: "nav-link" %>
+        </li>
+
+        <!-- Options for visitors (not logged in) -->
+        <% if !logged_in? %>
+          <li class="nav-item">
+            <%= link_to "Sign Up", new_user_path, class: "nav-link" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to "Sign In", login_path, class: "nav-link" %>
+          </li>
+        <% end %>
+
+        <!-- Sign out option for any logged-in user -->
+        <% if logged_in? %>
+          <li class="nav-item">
+            <%= button_to "Sign Out", logout_path, method: :delete, class: "btn btn-link nav-link" %>
+          </li>
+        <% end %>
+
+        <!-- User-only dropdown (standard users only) -->
+        <% if logged_in? && !is_administrator? %>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              User
+            </a>
+            <ul class="dropdown-menu">
+              <li><%= link_to "My Account", userhome_path, class: "dropdown-item" %></li>
+              <li><%= link_to "My Quotes", your_quotes_path, class: "dropdown-item" %></li>
+              <li><hr class="dropdown-divider"></li>
+              <%= link_to "Add New Quote", new_quote_path, class:"dropdown-item" %>
+            </ul>
+          </li>
+        <% end %>
+
+        <!-- Admin-only menu -->
+        <% if logged_in? && is_administrator? %>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Admin
+            </a>
+            <ul class="dropdown-menu">
+              <li><%= link_to "Admin Home", admin_path, class: "dropdown-item" %></li>
+              <li><%= link_to "Manage Users", users_path, class: "dropdown-item" %></li>
+            </ul>
+          </li>
+        <% end %>
+
+      </ul>
+    </div>
+  </div>
+</nav>

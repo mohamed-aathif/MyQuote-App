@@ -1,0 +1,117 @@
+<% if @quote.errors.any? %>
+  <div class="alert alert-danger">
+    <ul>
+      <% @quote.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with(model: @quote, local: true) do |f| %>
+  <%= f.hidden_field :user_id, value: current_user.id %>
+
+  <div class="form-group mb-3">
+    <%= f.text_area :text, placeholder: 'Enter your quote text', class: 'form-control' %>
+  </div>
+
+  <div class="form-group mb-3">
+    <%= f.number_field :publication_year, placeholder: 'Publication Year', class: 'form-control' %>
+  </div>
+
+  <div class="form-group mb-3">
+    <%= f.text_field :owner_comment, placeholder: 'Your comment (optional)', class: 'form-control' %>
+  </div>
+
+  <div class="form-check mb-3">
+    <%= f.label :public do %>
+      Public
+      <%= f.check_box :public, class: "form-check-input" %>
+    <% end %>
+  </div>
+
+  <div class="form-group mb-3">
+  <%= f.label :philosopher_id, "Select Existing Philosopher" %>
+  <%= f.select :philosopher_id,
+    Philosopher.all.collect { |p| ["#{p.first_name} #{p.last_name}", p.id] },
+    { include_blank: 'None (Add New)' },
+    class: "form-control" %>
+</div>
+
+<hr>
+
+<h5>Add New Philosopher (if not selected above)</h5>
+<%= f.fields_for :philosopher do |pf| %>
+  <div class="form-group mb-2">
+    <%= pf.label :first_name %>
+    <%= pf.text_field :first_name, class: "form-control" %>
+  </div>
+
+  <div class="form-group mb-2">
+    <%= pf.label :last_name %>
+    <%= pf.text_field :last_name, class: "form-control" %>
+  </div>
+
+  <div class="form-group mb-2">
+    <%= pf.label :birth_year %>
+    <%= pf.number_field :birth_year, class: "form-control" %>
+  </div>
+
+  <div class="form-group mb-2">
+    <%= pf.label :death_year %>
+    <%= pf.number_field :death_year, class: "form-control" %>
+  </div>
+
+  <div class="form-group mb-2">
+    <%= pf.label :biography %>
+    <%= pf.text_area :biography, class: "form-control" %>
+  </div>
+<% end %>
+
+  <!-- Categories Section -->
+  <div id="categories-container">
+    <% @quote.quote_categories.each do |qc| %>
+      <%= f.fields_for :quote_categories, qc do |qcf| %>
+        <div class="category-field row mb-2">
+          <div class="col-auto">
+            <%= qcf.label :category_id, "Category", class: "form-label d-inline-block me-2" %>
+            <%= qcf.select :category_id,
+                           Category.all.collect { |c| [c.name, c.id] },
+                           { include_blank: true },
+                           class: "form-control d-inline-block" %>
+          </div>
+          <div class="col-auto align-self-end">
+            <%= qcf.hidden_field :_destroy, value: "0", class: "_destroy-field" %>
+            <%= link_to '[-] Remove', '#', class: 'remove-category', style: "color: red; text-decoration: none;" %>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+
+  <%= f.submit 'Create Quote', class: 'btn btn-primary btn-lg mt-3' %>
+<% end %>
+
+<script>
+function setupRemoveCategory() {
+  document.addEventListener('click', function(e) {
+    if (e.target && e.target.classList.contains('remove-category')) {
+      e.preventDefault();
+      const categoryFields = document.querySelectorAll('.category-field');
+      if (categoryFields.length > 1) {
+        const field = e.target.closest('.category-field');
+        const destroyInput = field.querySelector('input._destroy-field');
+        if (destroyInput) {
+          destroyInput.value = '1';
+          field.style.display = 'none';
+        } else {
+          field.remove();
+        }
+      }
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', setupRemoveCategory);
+document.addEventListener('turbo:load', setupRemoveCategory);
+</script>

@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  quote: one
+  category: one
+  quote_cat_id: MyString
+
+two:
+  quote: two
+  category: two
+  quote_cat_id: MyString

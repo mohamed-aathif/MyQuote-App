@@ -1,0 +1,45 @@
+<div id="<%= dom_id quote %>">
+  <p>
+    <strong>Text:</strong>
+    <%= quote.text %>
+  </p>
+  
+  <h3>Categories:</h3>
+<ul>
+  <% if quote.quote_categories.any? %>
+    <% quote.quote_categories.includes(:category).each do |qc| %>
+      <li>
+        <%= qc.category.name %>
+      </li>
+    <% end %>
+  <% else %>
+    <li>No categories added yet.</li>
+  <% end %>
+</ul>
+
+  <p>
+    <strong>Publication year:</strong>
+    <%= quote.publication_year %>
+  </p>
+
+  <p>
+    <strong>Public:</strong>
+    <%= quote.public %>
+  </p>
+
+  <p>
+    <strong>Owner comment:</strong>
+    <%= quote.owner_comment %>
+  </p>
+
+ <p>
+  <strong>User:</strong>
+  <%= quote.user.first_name %>
+</p>
+
+<p>
+  <strong>Philosopher:</strong>
+  <%= quote.philosopher.first_name if quote.philosopher %>
+</p>
+
+</div>
