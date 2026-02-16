@@ -1,0 +1,12 @@
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+!/tmp/pids/.keep
+!/tmp/storage/.keep
+
+/db/*.sqlite3
+/storage/*
+!/storage/.keep
+.byebug_history
+.DS_Store
